@@ -1,0 +1,41 @@
+import type { LanguageConfig } from "./types";
+
+const elKoine: LanguageConfig = {
+  code: "el-koine",
+  name: "Koine Greek",
+  nativeName: "Ἑλληνική",
+  script: "Greek",
+  direction: "ltr",
+  fontFamily: "GFS Didot, Noto Serif, serif",
+  accentSystem: "polytonic",
+  notes: "Biblical/Hellenistic Greek (c. 300 BC – 300 AD). Uses polytonic accent marks.",
+  pronunciationGuide: "erasmian",
+  alphabet: [
+    { letter: "Α α", name: "Alpha", transliteration: "a", sound: "a as in father" },
+    { letter: "Β β", name: "Beta", transliteration: "b", sound: "b as in bed" },
+    { letter: "Γ γ", name: "Gamma", transliteration: "g", sound: "g as in go" },
+    { letter: "Δ δ", name: "Delta", transliteration: "d", sound: "d as in dog" },
+    { letter: "Ε ε", name: "Epsilon", transliteration: "e", sound: "e as in met (short)" },
+    { letter: "Ζ ζ", name: "Zeta", transliteration: "z", sound: "dz as in adze" },
+    { letter: "Η η", name: "Eta", transliteration: "ē", sound: "a as in fate (long e)" },
+    { letter: "Θ θ", name: "Theta", transliteration: "th", sound: "th as in thin" },
+    { letter: "Ι ι", name: "Iota", transliteration: "i", sound: "i as in machine" },
+    { letter: "Κ κ", name: "Kappa", transliteration: "k", sound: "k as in keep" },
+    { letter: "Λ λ", name: "Lambda", transliteration: "l", sound: "l as in lamp" },
+    { letter: "Μ μ", name: "Mu", transliteration: "m", sound: "m as in man" },
+    { letter: "Ν ν", name: "Nu", transliteration: "n", sound: "n as in net" },
+    { letter: "Ξ ξ", name: "Xi", transliteration: "x", sound: "x as in box" },
+    { letter: "Ο ο", name: "Omicron", transliteration: "o", sound: "o as in off (short)" },
+    { letter: "Π π", name: "Pi", transliteration: "p", sound: "p as in pen" },
+    { letter: "Ρ ρ", name: "Rho", transliteration: "r", sound: "r (trilled)" },
+    { letter: "Σ σ/ς", name: "Sigma", transliteration: "s", sound: "s as in sun (ς at word end)" },
+    { letter: "Τ τ", name: "Tau", transliteration: "t", sound: "t as in ten" },
+    { letter: "Υ υ", name: "Upsilon", transliteration: "u/y", sound: "u as in French lune" },
+    { letter: "Φ φ", name: "Phi", transliteration: "ph", sound: "ph as in phone" },
+    { letter: "Χ χ", name: "Chi", transliteration: "ch", sound: "ch as in Scottish loch" },
+    { letter: "Ψ ψ", name: "Psi", transliteration: "ps", sound: "ps as in caps" },
+    { letter: "Ω ω", name: "Omega", transliteration: "ō", sound: "o as in note (long o)" },
+  ],
+};
+
+export default elKoine;

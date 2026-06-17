@@ -1,0 +1,41 @@
+import type { LanguageConfig } from "./types";
+
+const elModern: LanguageConfig = {
+  code: "el-modern",
+  name: "Modern Greek",
+  nativeName: "Νέα Ελληνικά",
+  script: "Greek",
+  direction: "ltr",
+  fontFamily: "Noto Sans, sans-serif",
+  accentSystem: "monotonic",
+  notes: "Contemporary Greek as spoken in Greece and Cyprus. Uses monotonic accents.",
+  pronunciationGuide: "modern",
+  alphabet: [
+    { letter: "Α α", name: "Alpha", transliteration: "a", sound: "a as in father" },
+    { letter: "Β β", name: "Vita", transliteration: "v", sound: "v as in vase" },
+    { letter: "Γ γ", name: "Gamma", transliteration: "g/y", sound: "y before e/i, gh elsewhere" },
+    { letter: "Δ δ", name: "Delta", transliteration: "dh", sound: "th as in this (voiced)" },
+    { letter: "Ε ε", name: "Epsilon", transliteration: "e", sound: "e as in met" },
+    { letter: "Ζ ζ", name: "Zita", transliteration: "z", sound: "z as in zoo" },
+    { letter: "Η η", name: "Ita", transliteration: "i", sound: "i as in machine" },
+    { letter: "Θ θ", name: "Thita", transliteration: "th", sound: "th as in thin" },
+    { letter: "Ι ι", name: "Iota", transliteration: "i", sound: "i as in machine" },
+    { letter: "Κ κ", name: "Kappa", transliteration: "k", sound: "k as in keep" },
+    { letter: "Λ λ", name: "Lamda", transliteration: "l", sound: "l as in lamp" },
+    { letter: "Μ μ", name: "Mi", transliteration: "m", sound: "m as in man" },
+    { letter: "Ν ν", name: "Ni", transliteration: "n", sound: "n as in net" },
+    { letter: "Ξ ξ", name: "Xi", transliteration: "ks", sound: "x as in box" },
+    { letter: "Ο ο", name: "Omicron", transliteration: "o", sound: "o as in off" },
+    { letter: "Π π", name: "Pi", transliteration: "p", sound: "p as in pen" },
+    { letter: "Ρ ρ", name: "Ro", transliteration: "r", sound: "r (slightly trilled)" },
+    { letter: "Σ σ/ς", name: "Sigma", transliteration: "s", sound: "s as in sun (ς at word end)" },
+    { letter: "Τ τ", name: "Taf", transliteration: "t", sound: "t as in ten" },
+    { letter: "Υ υ", name: "Ypsilon", transliteration: "i", sound: "i as in machine" },
+    { letter: "Φ φ", name: "Fi", transliteration: "f", sound: "f as in fan" },
+    { letter: "Χ χ", name: "Hi", transliteration: "ch/h", sound: "ch as in Bach or h before e/i" },
+    { letter: "Ψ ψ", name: "Psi", transliteration: "ps", sound: "ps as in caps" },
+    { letter: "Ω ω", name: "Omega", transliteration: "o", sound: "o as in off (same as omicron)" },
+  ],
+};
+
+export default elModern;

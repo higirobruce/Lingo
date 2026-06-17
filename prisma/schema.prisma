@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Languages & Scripts ────────────────────────────────────────────────────
+
+model Language {
+  id        String   @id @default(cuid())
+  code      String   @unique // el-koine, el-modern, ar, he-ancient
+  name      String
+  nativeName String
+  script    String   // Greek, Arabic, Hebrew
+  direction String   @default("ltr") // ltr | rtl
+  isActive  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  lessons       Lesson[]
+  vocabEntries  VocabEntry[]
+  userProfiles  UserProfile[]
+
+  @@map("languages")
+}
+
+// ─── Lessons & Exercises ────────────────────────────────────────────────────
+
+model Lesson {
+  id          String   @id @default(cuid())
+  languageId  String
+  moduleType  String   // alphabet | reading | writing | vocabulary | grammar | conversation
+  level       Int      // 1=beginner, 2=intermediate, 3=advanced
+  order       Int      // sort order within level+moduleType
+  title       String
+  description String?
+  content     Json     // flexible structured content
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  language   Language   @relation(fields: [languageId], references: [id])
+  exercises  Exercise[]
+  progress   UserProgress[]
+
+  @@map("lessons")
+}
+
+model Exercise {
+  id           String   @id @default(cuid())
+  lessonId     String
+  type         String   // multiple_choice | transliterate | write | match | listen
+  prompt       String
+  promptScript String?  // prompt text in target script
+  answers      Json     // { correct: string, options?: string[] }
+  hint         String?
+  order        Int      @default(0)
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("exercises")
+}
+
+// ─── Vocabulary ──────────────────────────────────────────────────────────────
+
+model VocabEntry {
+  id              String   @id @default(cuid())
+  languageId      String
+  word            String   // word in target script
+  transliteration String
+  translation     String
+  partOfSpeech    String?
+  exampleSentence String?
+  exampleTranslation String?
+  audioUrl        String?
+  tags            String[] // thematic tags: biblical, daily, numbers, etc.
+  createdAt       DateTime @default(now())
+
+  language     Language       @relation(fields: [languageId], references: [id])
+  srsEntries   UserVocabSRS[]
+
+  @@map("vocab_entries")
+}
+
+// ─── Users ───────────────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  createdAt     DateTime  @default(now())
+
+  accounts  Account[]
+  sessions  Session[]
+  profile   UserProfile?
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ─── User Progress ───────────────────────────────────────────────────────────
+
+model UserProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  activeLangId String?
+  xp           Int      @default(0)
+  streakDays   Int      @default(0)
+  lastActiveAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activeLang   Language? @relation(fields: [activeLangId], references: [id])
+  progress     UserProgress[]
+  vocabSRS     UserVocabSRS[]
+
+  @@map("user_profiles")
+}
+
+model UserProgress {
+  id          String   @id @default(cuid())
+  profileId   String
+  lessonId    String
+  completedAt DateTime @default(now())
+  score       Int      // 0–100
+  xpEarned    Int      @default(0)
+
+  profile UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  lesson  Lesson      @relation(fields: [lessonId], references: [id])
+
+  @@unique([profileId, lessonId])
+  @@map("user_progress")
+}
+
+model UserVocabSRS {
+  id           String   @id @default(cuid())
+  profileId    String
+  vocabId      String
+  nextReview   DateTime @default(now())
+  interval     Int      @default(1)  // days until next review
+  easeFactor   Float    @default(2.5)
+  repetitions  Int      @default(0)
+  lastScore    Int?     // 0–5 (SM-2 quality rating)
+
+  profile UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  vocab   VocabEntry  @relation(fields: [vocabId], references: [id])
+
+  @@unique([profileId, vocabId])
+  @@map("user_vocab_srs")
+}
